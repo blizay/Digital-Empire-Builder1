@@ -1,0 +1,16 @@
+packages:
+  "framer-motion": "For premium smooth scroll animations, hero entry effects, and expanding accordions"
+  "react-hook-form": "For robust handling of contact and booking forms"
+  "@hookform/resolvers": "For Zod validation integration with forms"
+  "zod": "For client-side schema validation matching API requirements"
+  "date-fns": "For formatting calendar dates in the booking UI"
+
+images:
+  - path: "artifacts/portfolio/public/images/hero-mesh.png"
+    description: "Deep premium navy blue and purple abstract gradient mesh background with subtle glowing orange light leaks, modern SaaS style, clean and minimal"
+    aspect_ratio: "16:9"
+
+notes:
+  - Assumes @workspace/api-client-react provides all generated Orval hooks
+  - Using Lucide React for iconography
+  - Shadcn UI components assumed to be present in @/components/ui
