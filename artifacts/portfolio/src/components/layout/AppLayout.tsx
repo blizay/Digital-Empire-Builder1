@@ -1,23 +1,33 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, Phone, MessageCircle, Instagram, Facebook, Twitter, Linkedin, Youtube } from "lucide-react";
+import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Chatbot from "@/components/chat/Chatbot";
 import { Button } from "@/components/ui/button";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  XIcon,
+  LinkedInIcon,
+  YouTubeIcon,
+  TikTokIcon,
+} from "@/components/icons/SocialIcons";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Contact", href: "/contact" },
 ];
 
 const SOCIAL_LINKS = [
-  { icon: Facebook, href: "https://facebook.com", label: "Facebook" },
-  { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
-  { icon: Twitter, href: "https://twitter.com", label: "Twitter/X" },
-  { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-  { icon: Youtube, href: "https://youtube.com", label: "YouTube" },
+  { Icon: FacebookIcon, href: "https://facebook.com", label: "Facebook" },
+  { Icon: InstagramIcon, href: "https://instagram.com", label: "Instagram" },
+  { Icon: XIcon, href: "https://twitter.com", label: "X (Twitter)" },
+  { Icon: LinkedInIcon, href: "https://linkedin.com", label: "LinkedIn" },
+  { Icon: YouTubeIcon, href: "https://youtube.com", label: "YouTube" },
+  { Icon: TikTokIcon, href: "https://tiktok.com", label: "TikTok" },
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -140,16 +150,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
               {/* Social Media Icons */}
               <div className="mt-6 flex items-center gap-3">
-                {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
+                {SOCIAL_LINKS.map(({ Icon, href, label }) => (
                   <a
                     key={label}
                     href={href}
                     target="_blank"
                     rel="noreferrer"
                     aria-label={label}
-                    className="w-10 h-10 rounded-full bg-white/10 hover:bg-primary hover:scale-110 transition-all duration-200 flex items-center justify-center"
+                    className="hover:scale-110 transition-transform duration-200 rounded-lg overflow-hidden"
                   >
-                    <Icon size={18} />
+                    <Icon size={32} />
                   </a>
                 ))}
               </div>
@@ -180,10 +190,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
           <div className="mt-16 pt-8 border-t border-white/10 text-center text-white/40 text-sm flex flex-col md:flex-row justify-between items-center gap-4">
             <p>© {new Date().getFullYear()} Christopher B. Ayomide · CBAMarketing. All rights reserved.</p>
-            <div className="flex gap-4">
-              {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
-                <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="hover:text-primary transition-colors">
-                  <Icon size={16} />
+            <div className="flex gap-3 items-center">
+              {SOCIAL_LINKS.map(({ Icon, href, label }) => (
+                <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="hover:scale-110 transition-transform rounded overflow-hidden">
+                  <Icon size={20} />
                 </a>
               ))}
             </div>
