@@ -10,14 +10,14 @@ export default function Home() {
   return (
     <div className="w-full">
       {/* HERO SECTION */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-slate-950">
+      <section className="relative min-h-[90vh] flex items-center overflow-hidden navy-section">
         <div className="absolute inset-0 z-0">
           <img 
             src={`${import.meta.env.BASE_URL}images/hero-mesh.png`} 
             alt="Background" 
             className="w-full h-full object-cover opacity-60 mix-blend-screen"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-950/80 to-background"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0d1f4e]/80 to-background"></div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pt-12 pb-20">
@@ -56,7 +56,7 @@ export default function Home() {
             >
               <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full"></div>
               <img 
-                src={`${import.meta.env.BASE_URL}christopher.png`}
+                src={`${import.meta.env.BASE_URL}christopher-new.png`}
                 alt="Christopher B. Ayomide"
                 className="relative z-10 w-full h-auto drop-shadow-2xl"
               />
@@ -98,7 +98,7 @@ export default function Home() {
       <section className="py-12 bg-muted/30 border-y border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-sm font-bold tracking-widest uppercase text-muted-foreground mb-8">Certified & Trusted By</p>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
+          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16">
             {[
               "cert-google-ads.png",
               "cert-meta.png",
@@ -135,11 +135,11 @@ export default function Home() {
       </section>
 
       {/* CTA BAND */}
-      <section className="py-24 bg-slate-950 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/20 via-slate-950 to-slate-950"></div>
+      <section className="py-24 navy-section relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(138,158,58,0.2),transparent_70%)]"></div>
         <div className="max-w-4xl mx-auto px-4 relative z-10 text-center">
           <h2 className="text-4xl md:text-6xl font-display font-bold text-white mb-6">Ready to grow your business?</h2>
-          <p className="text-xl text-slate-300 mb-10">Stop leaving money on the table. Let's build a strategy that works.</p>
+          <p className="text-xl text-white/70 mb-10">Stop leaving money on the table. Let's build a strategy that works.</p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Button asChild size="lg" className="h-14 px-8 rounded-full bg-primary-gradient text-lg">
               <Link href="/book">Book Free Consultation</Link>

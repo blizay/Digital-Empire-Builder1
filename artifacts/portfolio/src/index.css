@@ -46,68 +46,47 @@
 }
 
 :root {
-  --background: 210 20% 98%;
-  --foreground: 222 47% 11%;
+  /* Beige background */
+  --background: 40 38% 96%;
+  --foreground: 218 55% 14%;
   
-  --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
-  --card-border: 214 32% 91%;
+  /* Beige/cream cards */
+  --card: 38 40% 99%;
+  --card-foreground: 218 55% 14%;
+  --card-border: 38 25% 88%;
   
-  --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
-  --popover-border: 214 32% 91%;
+  --popover: 38 40% 99%;
+  --popover-foreground: 218 55% 14%;
+  --popover-border: 38 25% 88%;
   
-  /* Orange Gradient Brand Color */
-  --primary: 24 95% 53%;
-  --primary-foreground: 210 40% 98%;
+  /* Olive Green Primary */
+  --primary: 74 42% 38%;
+  --primary-foreground: 40 38% 98%;
   
-  /* Deep Blue Secondary */
-  --secondary: 225 50% 15%;
-  --secondary-foreground: 210 40% 98%;
+  /* Navy Blue Secondary */
+  --secondary: 218 60% 18%;
+  --secondary-foreground: 40 38% 98%;
   
-  --muted: 210 40% 96%;
-  --muted-foreground: 215 16% 47%;
+  --muted: 40 25% 92%;
+  --muted-foreground: 218 20% 48%;
   
-  --accent: 210 40% 96%;
-  --accent-foreground: 222 47% 11%;
+  --accent: 40 25% 92%;
+  --accent-foreground: 218 55% 14%;
   
   --destructive: 0 84% 60%;
-  --destructive-foreground: 210 40% 98%;
+  --destructive-foreground: 40 38% 98%;
   
-  --border: 214 32% 91%;
-  --input: 214 32% 91%;
-  --ring: 24 95% 53%;
+  --border: 38 25% 87%;
+  --input: 38 25% 87%;
+  --ring: 74 42% 38%;
   
   --radius: 0.75rem;
-}
 
-.dark {
-  --background: 225 50% 8%;
-  --foreground: 210 40% 98%;
-  
-  --card: 225 50% 12%;
-  --card-foreground: 210 40% 98%;
-  --card-border: 225 50% 20%;
-  
-  --popover: 225 50% 12%;
-  --popover-foreground: 210 40% 98%;
-  --popover-border: 225 50% 20%;
-  
-  --primary: 24 95% 53%;
-  --primary-foreground: 210 40% 98%;
-  
-  --secondary: 225 50% 20%;
-  --secondary-foreground: 210 40% 98%;
-  
-  --muted: 225 50% 20%;
-  --muted-foreground: 215 20% 65%;
-  
-  --accent: 225 50% 20%;
-  --accent-foreground: 210 40% 98%;
-  
-  --border: 225 50% 20%;
-  --input: 225 50% 20%;
-  --ring: 24 95% 53%;
+  /* Olive gradient stops */
+  --olive-light: #8a9e3a;
+  --olive-dark: #5c6b27;
+  --navy: #0d1f4e;
+  --navy-deep: #071235;
 }
 
 @layer base {
@@ -123,18 +102,30 @@
   }
 }
 
-/* Custom Utilities for Glassmorphism & Gradients */
+/* Custom Utilities */
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-orange-600;
+    background: linear-gradient(135deg, #a8b84b 0%, #5c6b27 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
   .bg-primary-gradient {
-    @apply bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 transition-all duration-300;
+    background: linear-gradient(135deg, #8a9e3a 0%, #5c6b27 100%);
+    transition: filter 0.2s ease;
+  }
+  .bg-primary-gradient:hover {
+    filter: brightness(1.1);
   }
   .glass-card {
-    @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-white/20 dark:border-white/10 shadow-xl shadow-black/5;
+    @apply bg-white/70 backdrop-blur-md border border-white/30 shadow-xl shadow-black/5;
   }
   .glass-panel {
-    @apply bg-slate-950/80 backdrop-blur-xl border border-white/10;
+    background: rgba(7, 18, 53, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .navy-section {
+    background: linear-gradient(160deg, #0d1f4e 0%, #071235 100%);
   }
 }

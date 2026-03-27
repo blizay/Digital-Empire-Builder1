@@ -122,31 +122,31 @@ export default function Book() {
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
             
             {/* Date & Time Selection */}
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="space-y-8">
               <div>
                 <h3 className="font-bold text-lg mb-4 flex items-center gap-2"><CalendarIcon size={20} className="text-primary"/> Select Date</h3>
-                <div className="border border-border rounded-xl p-2 bg-background inline-block">
+                <div className="border border-border rounded-2xl p-4 bg-background w-full flex justify-center">
                   <Calendar
                     mode="single"
                     selected={date}
                     onSelect={setDate}
                     disabled={(d) => d < new Date(new Date().setHours(0,0,0,0)) || d.getDay() === 0 || d.getDay() === 6}
-                    className="rounded-md"
+                    className="rounded-md w-full [&_table]:w-full [&_td]:py-2 [&_td]:text-center [&_th]:py-2 [&_.rdp-day]:w-full [&_.rdp-day]:h-10 [&_.rdp-day]:text-base"
                   />
                 </div>
               </div>
               
               <div>
                 <h3 className="font-bold text-lg mb-4 flex items-center gap-2"><Clock size={20} className="text-primary"/> Select Time</h3>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {TIME_SLOTS.map((t) => (
                     <button
                       key={t}
                       type="button"
                       onClick={() => setTime(t)}
-                      className={`py-3 rounded-xl border font-medium transition-all ${
+                      className={`py-4 rounded-xl border font-semibold text-base transition-all ${
                         time === t 
-                          ? "border-primary bg-primary/10 text-primary" 
+                          ? "border-primary bg-primary/10 text-primary shadow-md" 
                           : "border-border hover:border-primary/50 text-foreground"
                       }`}
                     >

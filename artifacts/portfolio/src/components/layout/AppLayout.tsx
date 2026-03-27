@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, Phone, MessageCircle } from "lucide-react";
+import { Menu, X, Phone, MessageCircle, Instagram, Facebook, Twitter, Linkedin, Youtube } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Chatbot from "@/components/chat/Chatbot";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,14 @@ const NAV_LINKS = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Contact", href: "/contact" },
+];
+
+const SOCIAL_LINKS = [
+  { icon: Facebook, href: "https://facebook.com", label: "Facebook" },
+  { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
+  { icon: Twitter, href: "https://twitter.com", label: "Twitter/X" },
+  { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
+  { icon: Youtube, href: "https://youtube.com", label: "YouTube" },
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -30,18 +38,18 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-background font-sans overflow-x-hidden">
-      {/* Desktop & Mobile Header */}
+      {/* Header */}
       <header
         className={`fixed top-0 w-full z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-border shadow-sm py-3"
+            ? "bg-white/90 backdrop-blur-md border-b border-border shadow-sm py-3"
             : "bg-transparent py-5"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <Link href="/" className="group flex items-center gap-2">
             <span className="font-display font-bold text-xl md:text-2xl tracking-tight text-foreground group-hover:text-primary transition-colors">
-              Christopher<span className="text-primary">.</span>
+              CBA<span className="text-primary">Marketing</span>
             </span>
           </Link>
 
@@ -58,7 +66,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 {link.label}
               </Link>
             ))}
-            <Button asChild className="bg-primary-gradient text-white rounded-full px-6 font-semibold shadow-lg shadow-orange-500/25">
+            <Button asChild className="bg-primary-gradient text-white rounded-full px-6 font-semibold shadow-lg shadow-primary/25">
               <Link href="/book">Book Free Consultation</Link>
             </Button>
           </nav>
@@ -80,7 +88,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-xl pt-24 px-6 md:hidden"
+            className="fixed inset-0 z-40 bg-background/97 backdrop-blur-xl pt-24 px-6 md:hidden"
           >
             <nav className="flex flex-col gap-6 text-center">
               {NAV_LINKS.map((link) => (
@@ -94,7 +102,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   {link.label}
                 </Link>
               ))}
-              <Button asChild size="lg" className="bg-primary-gradient mt-4 rounded-full text-lg w-full">
+              <Button asChild size="lg" className="bg-primary-gradient mt-4 rounded-full text-lg w-full text-white">
                 <Link href="/book">Book Consultation</Link>
               </Button>
             </nav>
@@ -106,76 +114,82 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <main className="flex-1 w-full pt-[72px]">{children}</main>
 
       {/* Footer */}
-      <footer className="bg-slate-950 text-white py-16 border-t border-white/10 relative overflow-hidden">
+      <footer className="navy-section text-white py-16 border-t border-white/10 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 lg:gap-8">
             <div className="md:col-span-2">
               <span className="font-display font-bold text-2xl tracking-tight">
-                Christopher<span className="text-primary">.</span>
+                CBA<span className="text-primary">Marketing</span>
               </span>
-              <p className="mt-4 text-slate-400 max-w-sm">
+              <p className="mt-4 text-white/60 max-w-sm">
                 I help businesses grow through data-driven marketing strategies, combining creativity with technical precision.
               </p>
-              <div className="mt-6 flex items-center gap-4">
-                <a href="tel:+2348166032291" className="bg-white/5 hover:bg-white/10 p-3 rounded-full transition-colors">
-                  <Phone size={20} className="text-primary" />
+
+              {/* Contact buttons */}
+              <div className="mt-6 flex items-center gap-3">
+                <a href="tel:+2348166032291" className="flex items-center gap-2 bg-white/10 hover:bg-white/15 px-4 py-2 rounded-full transition-colors text-sm">
+                  <Phone size={16} className="text-primary" />
+                  <span>Call</span>
                 </a>
-                <a href="https://wa.me/2348166032291" target="_blank" rel="noreferrer" className="bg-white/5 hover:bg-white/10 p-3 rounded-full transition-colors">
-                  <MessageCircle size={20} className="text-green-500" />
+                <a href="https://wa.me/2348166032291" target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-green-600/20 hover:bg-green-600/30 px-4 py-2 rounded-full transition-colors text-sm">
+                  <MessageCircle size={16} className="text-green-400" />
+                  <span>WhatsApp</span>
                 </a>
+              </div>
+
+              {/* Social Media Icons */}
+              <div className="mt-6 flex items-center gap-3">
+                {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={label}
+                    className="w-10 h-10 rounded-full bg-white/10 hover:bg-primary hover:scale-110 transition-all duration-200 flex items-center justify-center"
+                  >
+                    <Icon size={18} />
+                  </a>
+                ))}
               </div>
             </div>
             
             <div>
               <h4 className="font-bold text-lg mb-4">Quick Links</h4>
-              <ul className="space-y-3 text-slate-400">
+              <ul className="space-y-3 text-white/60">
                 <li><Link href="/" className="hover:text-primary transition-colors">Home</Link></li>
                 <li><Link href="/about" className="hover:text-primary transition-colors">About</Link></li>
                 <li><Link href="/services" className="hover:text-primary transition-colors">Services</Link></li>
                 <li><Link href="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
+                <li><Link href="/book" className="hover:text-primary transition-colors">Book Consultation</Link></li>
               </ul>
             </div>
             
             <div>
               <h4 className="font-bold text-lg mb-4">Contact Info</h4>
-              <ul className="space-y-3 text-slate-400">
-                <li className="flex items-center gap-2">📍 Ikeja, Lagos, Nigeria</li>
-                <li className="flex items-center gap-2">📞 +234 816 603 2291</li>
+              <ul className="space-y-3 text-white/60">
+                <li>📍 Ikeja, Lagos, Nigeria</li>
+                <li>📞 +234 816 603 2291</li>
               </ul>
-              <Button asChild variant="outline" className="mt-6 border-white/20 hover:bg-white hover:text-black">
+              <Button asChild variant="outline" className="mt-6 border-white/20 text-white hover:bg-white hover:text-foreground">
                 <Link href="/book">Schedule a Call</Link>
               </Button>
             </div>
           </div>
-          <div className="mt-16 pt-8 border-t border-white/10 text-center text-slate-500 text-sm flex flex-col md:flex-row justify-between items-center pb-20 md:pb-0">
-            <p>© {new Date().getFullYear()} Christopher B. Ayomide. All rights reserved.</p>
+
+          <div className="mt-16 pt-8 border-t border-white/10 text-center text-white/40 text-sm flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>© {new Date().getFullYear()} Christopher B. Ayomide · CBAMarketing. All rights reserved.</p>
+            <div className="flex gap-4">
+              {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
+                <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="hover:text-primary transition-colors">
+                  <Icon size={16} />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </footer>
-
-      {/* Sticky Mobile Nav */}
-      <div className="md:hidden fixed bottom-0 left-0 w-full bg-white dark:bg-slate-950 border-t border-border z-40 pb-safe">
-        <div className="flex justify-around items-center p-3">
-          {[
-            { label: "Home", href: "/", icon: <span className="text-xl leading-none">🏠</span> },
-            { label: "Services", href: "/services", icon: <span className="text-xl leading-none">💼</span> },
-            { label: "Contact", href: "/contact", icon: <span className="text-xl leading-none">✉️</span> },
-            { label: "Book", href: "/book", icon: <span className="text-xl leading-none">📅</span> },
-          ].map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex flex-col items-center gap-1 text-[10px] uppercase tracking-wider font-semibold transition-colors ${
-                location === item.href ? "text-primary" : "text-muted-foreground"
-              }`}
-            >
-              {item.icon}
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      </div>
 
       <Chatbot />
     </div>
