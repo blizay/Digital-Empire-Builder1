@@ -127,7 +127,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <footer className="navy-section text-white py-16 border-t border-white/10 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 lg:gap-8">
+            {/* Brand column */}
             <div className="md:col-span-2">
               <span className="font-display font-bold text-2xl tracking-tight">
                 CBA<span className="text-primary">Marketing</span>
@@ -149,7 +150,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               </div>
 
               {/* Social Media Icons */}
-              <div className="mt-6 flex items-center gap-3">
+              <div className="mt-6 flex items-center gap-3 flex-wrap">
                 {SOCIAL_LINKS.map(({ Icon, href, label }) => (
                   <a
                     key={label}
@@ -164,39 +165,36 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 ))}
               </div>
             </div>
-            
-            <div>
-              <h4 className="font-bold text-lg mb-4">Quick Links</h4>
-              <ul className="space-y-3 text-white/60">
-                <li><Link href="/" className="hover:text-primary transition-colors">Home</Link></li>
-                <li><Link href="/about" className="hover:text-primary transition-colors">About</Link></li>
-                <li><Link href="/services" className="hover:text-primary transition-colors">Services</Link></li>
-                <li><Link href="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
-                <li><Link href="/book" className="hover:text-primary transition-colors">Book Consultation</Link></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="font-bold text-lg mb-4">Contact Info</h4>
-              <ul className="space-y-3 text-white/60">
-                <li>📍 Ikeja, Lagos, Nigeria</li>
-                <li>📞 +234 816 603 2291</li>
-              </ul>
-              <Button asChild variant="outline" className="mt-6 border-white/20 text-white hover:bg-white hover:text-foreground">
-                <Link href="/book">Schedule a Call</Link>
-              </Button>
+
+            {/* Quick Links + Contact Info — always 2-col side-by-side, then each becomes its own col on md */}
+            <div className="col-span-1 md:col-span-2 grid grid-cols-2 gap-6 md:gap-8 md:contents">
+              <div>
+                <h4 className="font-bold text-lg mb-4">Quick Links</h4>
+                <ul className="space-y-3 text-white/60">
+                  <li><Link href="/" className="hover:text-primary transition-colors">Home</Link></li>
+                  <li><Link href="/about" className="hover:text-primary transition-colors">About</Link></li>
+                  <li><Link href="/services" className="hover:text-primary transition-colors">Services</Link></li>
+                  <li><Link href="/portfolio" className="hover:text-primary transition-colors">Portfolio</Link></li>
+                  <li><Link href="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
+                  <li><Link href="/book" className="hover:text-primary transition-colors">Book Consultation</Link></li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="font-bold text-lg mb-4">Contact Info</h4>
+                <ul className="space-y-3 text-white/60 text-sm">
+                  <li>📍 Ikeja, Lagos, Nigeria</li>
+                  <li>📞 +234 816 603 2291</li>
+                </ul>
+                <Button asChild variant="outline" className="mt-6 border-white/20 text-white hover:bg-white hover:text-foreground text-sm">
+                  <Link href="/book">Schedule a Call</Link>
+                </Button>
+              </div>
             </div>
           </div>
 
-          <div className="mt-16 pt-8 border-t border-white/10 text-center text-white/40 text-sm flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="mt-16 pt-8 border-t border-white/10 text-center text-white/40 text-sm">
             <p>© {new Date().getFullYear()} Christopher B. Ayomide · CBAMarketing. All rights reserved.</p>
-            <div className="flex gap-3 items-center">
-              {SOCIAL_LINKS.map(({ Icon, href, label }) => (
-                <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="hover:scale-110 transition-transform rounded overflow-hidden">
-                  <Icon size={20} />
-                </a>
-              ))}
-            </div>
           </div>
         </div>
       </footer>

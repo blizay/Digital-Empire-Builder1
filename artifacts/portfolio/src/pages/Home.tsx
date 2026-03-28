@@ -20,45 +20,53 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0d1f4e]/80 to-background"></div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pt-12 pb-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pt-10 pb-20">
+          <div className="grid grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-8 lg:gap-12 items-end">
+            {/* Text — always left column */}
             <motion.div 
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
-              className="max-w-2xl text-center lg:text-left"
+              className="col-span-1 text-left"
             >
-              <div className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary font-semibold text-sm mb-6">
+              <div className="inline-block px-2.5 py-1 sm:px-4 sm:py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary font-semibold text-[10px] sm:text-sm mb-3 sm:mb-6">
                 Digital Marketing Expert
               </div>
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-extrabold text-white leading-tight mb-6">
+              <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-7xl font-display font-extrabold text-white leading-tight mb-3 sm:mb-6">
                 I BUILD <span className="text-gradient">DIGITAL EMPIRES</span>
               </h1>
-              <p className="text-lg sm:text-xl text-slate-300 mb-8 leading-relaxed">
+              <p className="hidden sm:block text-base sm:text-lg text-white/80 mb-6 sm:mb-8 leading-relaxed max-w-xl">
                 I help businesses grow through data-driven marketing strategies, combining creativity with technical precision to scale your revenue.
               </p>
+              <p className="block sm:hidden text-xs text-white/75 mb-4 leading-snug">
+                Data-driven marketing strategies that combine creativity with technical precision.
+              </p>
               
-              <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
-                <Button asChild size="lg" className="w-full sm:w-auto bg-primary-gradient rounded-full text-lg h-14 px-8 shadow-lg shadow-primary/30">
+              <div className="flex flex-col xs:flex-row items-start gap-2 sm:gap-4">
+                <Button asChild size="lg" className="w-full xs:w-auto bg-primary-gradient rounded-full text-sm sm:text-lg h-10 sm:h-14 px-5 sm:px-8 shadow-lg shadow-primary/30">
                   <Link href="/contact">Hire Me</Link>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="w-full sm:w-auto rounded-full text-lg h-14 px-8 bg-transparent text-white border-white/20 hover:bg-white hover:text-slate-900">
+                <Button asChild size="lg" variant="outline" className="hidden sm:flex w-full xs:w-auto rounded-full text-lg h-14 px-8 bg-transparent text-white border-white/20 hover:bg-white hover:text-slate-900">
                   <Link href="/book">Book Free Consultation</Link>
+                </Button>
+                <Button asChild variant="outline" className="flex sm:hidden rounded-full text-xs h-10 px-4 bg-transparent text-white border-white/25 hover:bg-white hover:text-slate-900">
+                  <Link href="/book">Book Consultation</Link>
                 </Button>
               </div>
             </motion.div>
 
+            {/* Photo — always right column, flush to bottom */}
             <motion.div 
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative mx-auto lg:ml-auto lg:mr-0 max-w-md w-full"
+              className="col-span-1 relative flex items-end justify-center lg:justify-end"
             >
-              <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full"></div>
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-2/3 bg-primary/25 blur-3xl rounded-full pointer-events-none" />
               <img 
                 src={`${import.meta.env.BASE_URL}christopher-new.png`}
                 alt="Christopher B. Ayomide"
-                className="relative z-10 w-full h-auto drop-shadow-2xl"
+                className="relative z-10 w-full max-w-[160px] sm:max-w-xs lg:max-w-md h-auto drop-shadow-2xl object-bottom"
               />
             </motion.div>
           </div>
