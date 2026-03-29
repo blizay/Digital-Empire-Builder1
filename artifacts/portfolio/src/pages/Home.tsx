@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <div className="w-full">
       {/* HERO SECTION */}
-      <section className="relative flex items-center overflow-hidden navy-section">
+      <section className="relative flex overflow-hidden navy-section min-h-[420px] sm:min-h-[560px] lg:min-h-[88vh]">
         <div className="absolute inset-0 z-0">
           <img 
             src={`${import.meta.env.BASE_URL}images/hero-mesh.png`} 
@@ -20,8 +20,8 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0d1f4e]/80 to-background"></div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pt-6 pb-6">
-          <div className="grid grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-8 lg:gap-12 items-end">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pt-8 pb-10 sm:pt-14 sm:pb-14">
+          <div className="grid grid-cols-2 gap-4 sm:gap-8 lg:gap-12 items-end h-full">
             {/* Text — always left column */}
             <motion.div 
               initial={{ opacity: 0, x: -30 }}
@@ -42,31 +42,31 @@ export default function Home() {
                 Data-driven marketing strategies that combine creativity with technical precision.
               </p>
               
-              <div className="flex flex-col xs:flex-row items-start gap-2 sm:gap-4">
-                <Button asChild size="lg" className="w-full xs:w-auto bg-primary-gradient rounded-full text-sm sm:text-lg h-10 sm:h-14 px-5 sm:px-8 shadow-lg shadow-primary/30">
+              <div className="flex flex-col items-start gap-2 sm:gap-4">
+                <Button asChild size="lg" className="w-full bg-primary-gradient rounded-full text-sm sm:text-lg h-10 sm:h-14 px-5 sm:px-8 shadow-lg shadow-primary/30">
                   <Link href="/contact">Hire Me</Link>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="hidden sm:flex w-full xs:w-auto rounded-full text-lg h-14 px-8 bg-transparent text-white border-white/20 hover:bg-white hover:text-slate-900">
+                <Button asChild size="lg" variant="outline" className="hidden sm:flex w-full rounded-full text-lg h-14 px-8 bg-transparent text-white border-white/20 hover:bg-white hover:text-slate-900">
                   <Link href="/book">Book Free Consultation</Link>
                 </Button>
-                <Button asChild variant="outline" className="flex sm:hidden rounded-full text-xs h-10 px-4 bg-transparent text-white border-white/25 hover:bg-white hover:text-slate-900">
+                <Button asChild variant="outline" className="flex sm:hidden w-full rounded-full text-xs h-10 px-4 bg-transparent text-white border-white/25 hover:bg-white hover:text-slate-900">
                   <Link href="/book">Book Consultation</Link>
                 </Button>
               </div>
             </motion.div>
 
-            {/* Photo — always right column, flush to bottom */}
+            {/* Photo — stretches full column height from bottom to top */}
             <motion.div 
               initial={{ opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="col-span-1 relative flex items-end justify-center lg:justify-end"
+              className="col-span-1 relative self-stretch min-h-[280px] sm:min-h-[420px]"
             >
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-2/3 bg-primary/25 blur-3xl rounded-full pointer-events-none" />
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-1/2 bg-primary/25 blur-3xl rounded-full pointer-events-none" />
               <img 
                 src={`${import.meta.env.BASE_URL}christopher-new.png`}
                 alt="Christopher B. Ayomide"
-                className="relative z-10 w-full max-w-[160px] sm:max-w-xs lg:max-w-md h-auto drop-shadow-2xl object-bottom"
+                className="absolute bottom-0 right-0 z-10 w-auto h-full max-h-[380px] sm:max-h-[520px] lg:max-h-[740px] object-contain object-bottom drop-shadow-2xl"
               />
             </motion.div>
           </div>
