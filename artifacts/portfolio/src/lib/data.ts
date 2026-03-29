@@ -11,20 +11,56 @@ import {
   Palette
 } from "lucide-react";
 
-export const SERVICES = [
+export type Service = {
+  id: number;
+  slug: string;
+  title: string;
+  excerpt: string;
+  icon: any;
+  benefits: string[];
+  caseStudy: string;
+  description: string;
+  process: { step: string; title: string; desc: string }[];
+  faqs: { q: string; a: string }[];
+  includes: string[];
+};
+
+export const SERVICES: Service[] = [
   {
     id: 1,
     slug: "ai-automation",
     title: "AI Automation",
     excerpt: "Automate repetitive tasks and supercharge your workflows using advanced AI.",
     icon: Bot,
+    description: "AI automation is no longer a luxury reserved for Fortune 500 companies. I design and implement custom AI-powered workflows that eliminate repetitive manual tasks, reduce human error, and allow your team to focus on high-impact work. From intelligent chatbots and lead qualification systems to automated reporting and customer support pipelines, every solution is tailored to your specific business operations.",
     benefits: [
-      "Reduce operational costs and manual labor",
+      "Reduce operational costs and manual labour",
       "24/7 consistent execution of complex tasks",
       "Eliminate human error in data processing",
-      "Scale operations effortlessly"
+      "Scale operations effortlessly without hiring",
+      "Faster response times — seconds vs hours",
+      "Integrate across WhatsApp, Email, CRM and more",
     ],
-    caseStudy: "Helped a local real estate agency implement an AI-driven lead qualification bot, reducing response time from 4 hours to 30 seconds and increasing lead conversion by 42%."
+    process: [
+      { step: "01", title: "Workflow Audit", desc: "We map your current processes to identify high-impact automation opportunities." },
+      { step: "02", title: "Solution Design", desc: "Custom AI architecture is designed around your tools, team, and goals." },
+      { step: "03", title: "Build & Test", desc: "Automation is built, tested rigorously, and refined before going live." },
+      { step: "04", title: "Launch & Monitor", desc: "We deploy, monitor performance, and iterate for continuous improvement." },
+    ],
+    faqs: [
+      { q: "Do I need to be technical to use AI automation?", a: "Not at all. I handle all the technical build and management. You just see the results — faster processes, fewer errors, more time back." },
+      { q: "What platforms can you automate?", a: "WhatsApp Business, Gmail, CRMs (HubSpot, Notion, Airtable), e-commerce platforms, booking systems, and more." },
+      { q: "How long does implementation take?", a: "Simple automations can be live in 1–2 weeks. Complex multi-system integrations typically take 3–6 weeks." },
+    ],
+    includes: [
+      "Custom chatbot or automated response system",
+      "Lead qualification and routing workflow",
+      "Integration with your existing tools",
+      "Performance dashboard setup",
+      "30-day post-launch monitoring",
+      "User training and documentation",
+    ],
+    caseStudy: "Helped a local real estate agency implement an AI-driven lead qualification bot, reducing response time from 4 hours to 30 seconds and increasing lead conversion by 42%.",
   },
   {
     id: 2,
@@ -32,13 +68,36 @@ export const SERVICES = [
     title: "PPC (Pay Per Click)",
     excerpt: "High-converting ad campaigns across Google, Meta, and LinkedIn.",
     icon: MousePointerClick,
+    description: "Every naira of your ad budget should work as hard as possible. I design, manage, and optimise pay-per-click campaigns across Google Ads, Meta (Facebook/Instagram), LinkedIn, and YouTube — with a relentless focus on maximising Return on Ad Spend (ROAS). From keyword research and audience targeting to ad copy, landing pages, and ongoing A/B testing, every element is engineered to convert.",
     benefits: [
-      "Immediate traffic and visibility",
+      "Immediate traffic and visibility from day one",
       "Highly targeted audience segmentation",
-      "Measurable ROI and granular tracking",
-      "A/B testing for continuous optimization"
+      "Measurable ROI with granular tracking",
+      "A/B testing for continuous optimisation",
+      "Expert bid management to minimise waste",
+      "Cross-platform campaign management",
     ],
-    caseStudy: "Managed a $5,000 monthly ad spend for an e-commerce brand, achieving a 450% Return on Ad Spend (ROAS) within the first 60 days."
+    process: [
+      { step: "01", title: "Audit & Strategy", desc: "Review existing campaigns (if any) and build a data-driven strategy aligned with your revenue goals." },
+      { step: "02", title: "Campaign Build", desc: "Structure campaigns, ad groups, and creatives built for maximum Quality Score and relevance." },
+      { step: "03", title: "Launch & Optimise", desc: "Go live and begin daily monitoring, bid adjustments, and negative keyword management." },
+      { step: "04", title: "Report & Scale", desc: "Weekly performance reports. Scale winning campaigns; cut losing ones ruthlessly." },
+    ],
+    faqs: [
+      { q: "What's the minimum ad budget you work with?", a: "I typically work with budgets of ₦100,000/month minimum to ensure enough data for meaningful optimisation. Smaller budgets can work for very niche campaigns." },
+      { q: "How quickly will I see results?", a: "Most campaigns begin generating clicks within 24 hours of launch. Meaningful conversion data typically emerges within the first 2–4 weeks." },
+      { q: "Do you manage Meta Ads as well as Google?", a: "Yes. I manage campaigns across Google, Meta (Facebook/Instagram), LinkedIn, and YouTube." },
+    ],
+    includes: [
+      "Full campaign setup and structure",
+      "Keyword research and audience targeting",
+      "Compelling ad copywriting and creative direction",
+      "Conversion tracking implementation",
+      "Landing page review and recommendations",
+      "Weekly performance reports",
+      "Ongoing optimisation and A/B testing",
+    ],
+    caseStudy: "Managed a $5,000 monthly ad spend for an e-commerce brand, achieving a 450% Return on Ad Spend (ROAS) within the first 60 days.",
   },
   {
     id: 3,
@@ -46,13 +105,36 @@ export const SERVICES = [
     title: "SEO (Search Engine Optimization)",
     excerpt: "Dominate search results and drive organic traffic that converts.",
     icon: Search,
+    description: "Search engine optimisation is the highest-leverage long-term investment in digital marketing. Unlike paid ads, rankings you earn compound over time — driving traffic 24/7 without ongoing spend. I deliver comprehensive SEO covering technical foundations, on-page optimisation, content strategy, and authority building through ethical link acquisition. The result: sustainable organic growth that outlasts any algorithm update.",
     benefits: [
       "Long-term, sustainable organic traffic",
-      "Higher domain authority and trust",
+      "Higher domain authority and brand trust",
       "Targeted intent-driven keyword rankings",
-      "Technical, On-page, and Off-page optimization"
+      "Technical, On-page, and Off-page optimisation",
+      "Content that ranks AND converts",
+      "Competitive intelligence and gap analysis",
     ],
-    caseStudy: "Increased a B2B SaaS company's organic traffic by 300% over 6 months by executing a targeted content cluster and technical SEO overhaul."
+    process: [
+      { step: "01", title: "SEO Audit", desc: "Comprehensive audit of technical issues, current rankings, backlink profile, and competitive landscape." },
+      { step: "02", title: "Keyword & Content Strategy", desc: "Build a topic cluster map with target keywords matched to search intent at every funnel stage." },
+      { step: "03", title: "On-Page & Technical Fixes", desc: "Implement all technical fixes and on-page optimisations to build a solid ranking foundation." },
+      { step: "04", title: "Content & Link Building", desc: "Publish optimised content and execute ethical link building to build domain authority." },
+    ],
+    faqs: [
+      { q: "How long does SEO take to show results?", a: "Honest answer: 3–6 months for meaningful organic growth. SEO is a long-term compounding strategy — the results at month 12 will dwarf month 3." },
+      { q: "Do you use white-hat techniques only?", a: "Exclusively. I never use black-hat or grey-hat tactics that risk Google penalties. Sustainable rankings are built on quality content and legitimate authority signals." },
+      { q: "Will you write the content as well?", a: "Yes. Content creation is included in full SEO retainers — articles, landing pages, and blog posts all optimised to rank." },
+    ],
+    includes: [
+      "Full technical SEO audit and fix implementation",
+      "Keyword research and topic cluster mapping",
+      "On-page optimisation for all key pages",
+      "Monthly content creation (blog articles)",
+      "Ethical link building and outreach",
+      "Core Web Vitals and page speed optimisation",
+      "Monthly ranking and traffic reports",
+    ],
+    caseStudy: "Increased a B2B SaaS company's organic traffic by 300% over 6 months by executing a targeted content cluster and technical SEO overhaul.",
   },
   {
     id: 4,
@@ -60,13 +142,36 @@ export const SERVICES = [
     title: "SMM (Social Media Marketing)",
     excerpt: "Build a loyal community and elevate your brand presence online.",
     icon: Share2,
+    description: "Social media is where brands are built and communities are formed. I develop and execute platform-specific social media strategies that grow your following, deepen engagement, and convert followers into customers. From content creation and scheduling to community management and paid amplification, I manage your social presence with the precision of a media company.",
     benefits: [
       "Direct engagement with your target audience",
       "Brand loyalty and authority building",
-      "Viral potential and content shareability",
-      "Customer feedback loop"
+      "Viral content potential and shareability",
+      "Real-time customer feedback loop",
+      "Platform-native content for maximum reach",
+      "Influencer partnership identification",
     ],
-    caseStudy: "Grew an Instagram account from 2k to 25k followers organically in 4 months using viral reel frameworks and community management."
+    process: [
+      { step: "01", title: "Brand & Audience Audit", desc: "Analyse your current presence, target audience, and competitor landscape across all relevant platforms." },
+      { step: "02", title: "Strategy & Content Calendar", desc: "Build a platform-specific strategy with a 30-day content calendar tailored to your brand voice." },
+      { step: "03", title: "Content Creation", desc: "Produce reels, carousels, graphics, and copy that feel native to each platform." },
+      { step: "04", title: "Publish, Engage & Report", desc: "Schedule content, actively manage comments/DMs, and deliver monthly performance reports." },
+    ],
+    faqs: [
+      { q: "Which platforms do you manage?", a: "Instagram, Facebook, TikTok, LinkedIn, X (Twitter), and YouTube. We focus on the platforms where your audience is most active." },
+      { q: "Do you create the content or just post it?", a: "Full content creation is included — copywriting, graphics, video scripts, and editing. You approve before anything goes live." },
+      { q: "How many posts per week?", a: "Typically 4–7 posts/week depending on the package, plus daily story content and community management." },
+    ],
+    includes: [
+      "Platform strategy for up to 3 social networks",
+      "Monthly content calendar (30 days in advance)",
+      "Professional graphics and video content creation",
+      "Caption copywriting and hashtag research",
+      "Daily community management (comments/DMs)",
+      "Monthly analytics and growth report",
+      "Reel/TikTok production (2–4 per month)",
+    ],
+    caseStudy: "Grew an Instagram account from 2k to 25k followers organically in 4 months using viral reel frameworks and community management.",
   },
   {
     id: 5,
@@ -74,13 +179,36 @@ export const SERVICES = [
     title: "Content Marketing",
     excerpt: "Compelling storytelling that educates, engages, and converts.",
     icon: PenTool,
+    description: "Content marketing is the backbone of every high-performing digital strategy. It fuels your SEO, gives your social media a voice, builds your email list, and establishes you as the go-to authority in your niche. I develop comprehensive content strategies and create high-quality articles, case studies, whitepapers, and lead magnets that attract the right audience and convert them at every stage of the funnel.",
     benefits: [
-      "Establishes industry authority",
-      "Fuels your SEO and Social Media engines",
-      "Builds trust before the sale",
-      "High reusability across platforms"
+      "Establishes industry authority and trust",
+      "Fuels SEO, Social Media, and Email simultaneously",
+      "Builds trust before the sale — reducing friction",
+      "High reusability across all platforms",
+      "Long-term asset that compounds value over time",
+      "Positions you as the go-to expert in your niche",
     ],
-    caseStudy: "Developed a comprehensive blog and whitepaper strategy that generated 500+ qualified inbound B2B leads over 12 months."
+    process: [
+      { step: "01", title: "Content Audit", desc: "Assess existing content, identify gaps, and map opportunities against your business goals." },
+      { step: "02", title: "Strategy & Pillar Planning", desc: "Design a content architecture with pillar topics, cluster articles, and lead magnet assets." },
+      { step: "03", title: "Creation & Optimisation", desc: "Write SEO-optimised, audience-first content that ranks and resonates." },
+      { step: "04", title: "Distribution & Repurposing", desc: "Distribute across channels and repurpose long-form content into social posts, emails, and more." },
+    ],
+    faqs: [
+      { q: "What types of content do you create?", a: "Blog articles, long-form guides, case studies, whitepapers, lead magnets (eBooks, checklists), email newsletters, and social media copy." },
+      { q: "How do you ensure the content sounds like me?", a: "Every engagement starts with a brand voice discovery session. I study your existing content, interview you about your tone, and match your style precisely." },
+      { q: "Do you handle content distribution too?", a: "Yes. Content creation without distribution is wasted effort. Distribution across email, social, and syndication platforms is included." },
+    ],
+    includes: [
+      "Content strategy and editorial calendar",
+      "4–8 long-form blog articles per month",
+      "1 lead magnet or downloadable asset per quarter",
+      "Social media repurposing of all articles",
+      "SEO optimisation for every piece",
+      "Email newsletter content",
+      "Monthly content performance report",
+    ],
+    caseStudy: "Developed a comprehensive blog and whitepaper strategy that generated 500+ qualified inbound B2B leads over 12 months.",
   },
   {
     id: 6,
@@ -88,13 +216,37 @@ export const SERVICES = [
     title: "Email Marketing",
     excerpt: "Automated sequences and newsletters that turn subscribers into buyers.",
     icon: Mail,
+    description: "Email marketing delivers an average ROI of $42 for every $1 spent — making it the highest-returning channel in digital marketing. I design, build, and manage end-to-end email marketing systems: from welcome sequences and abandoned cart recovery to segmented newsletters and re-engagement campaigns. Every email is crafted to open, click, and convert — backed by rigorous A/B testing and data analysis.",
     benefits: [
-      "Highest ROI of any marketing channel",
+      "Highest ROI of any marketing channel ($42:$1)",
       "Direct access to your audience's inbox",
-      "Personalized, segmented messaging",
-      "Automated sales funnels (abandoned cart, welcome)"
+      "Personalised, segmented messaging at scale",
+      "Automated sales funnels (abandoned cart, welcome, upsell)",
+      "Platform-independent — you own your list",
+      "Measurable open rates, clicks, and revenue attribution",
     ],
-    caseStudy: "Revamped a client's abandoned cart sequence, recovering $15,000 in lost revenue in the first quarter of implementation."
+    process: [
+      { step: "01", title: "ESP Setup & Audit", desc: "Set up or audit your email service provider, domain authentication (SPF/DKIM/DMARC), and list hygiene." },
+      { step: "02", title: "Sequence Design", desc: "Map out automation flows: welcome series, nurture sequences, sales campaigns, and re-engagement." },
+      { step: "03", title: "Copy & Design", desc: "Write high-converting email copy and build professional, mobile-optimised templates." },
+      { step: "04", title: "Test, Launch & Optimise", desc: "A/B test subject lines and content, monitor deliverability, and continuously improve open and conversion rates." },
+    ],
+    faqs: [
+      { q: "Which email platforms do you work with?", a: "Mailchimp, Klaviyo, ConvertKit, ActiveCampaign, HubSpot, and Brevo. I can work with your existing platform or recommend the best fit." },
+      { q: "What if I have a small email list?", a: "List size is less important than list quality. Even a 500-person list of highly targeted subscribers can generate significant revenue with the right sequences." },
+      { q: "Do you help with list building as well?", a: "Yes. List building strategies — lead magnets, opt-in forms, pop-ups, and landing pages — are an integral part of the service." },
+    ],
+    includes: [
+      "Email platform setup and configuration",
+      "List segmentation and cleaning",
+      "Welcome sequence (5–7 emails)",
+      "2–4 additional automated flows",
+      "Monthly newsletter (4 sends)",
+      "A/B testing and optimisation",
+      "Deliverability monitoring",
+      "Monthly performance report",
+    ],
+    caseStudy: "Revamped a client's abandoned cart sequence, recovering $15,000 in lost revenue in the first quarter of implementation.",
   },
   {
     id: 7,
@@ -102,13 +254,37 @@ export const SERVICES = [
     title: "Website Development",
     excerpt: "Fast, responsive, and conversion-optimized web platforms.",
     icon: Globe,
+    description: "Your website is your most powerful sales tool — or your biggest liability. I build fast, mobile-first websites and web applications that don't just look great but actively convert visitors into leads and customers. Every site I build is optimised for speed (Core Web Vitals), SEO, and conversion rate from the ground up — because a beautiful site that doesn't perform is a wasted opportunity.",
     benefits: [
-      "Lightning-fast load times",
+      "Lightning-fast load times (under 2 seconds)",
       "Mobile-first responsive design",
-      "Optimized for conversions and SEO",
-      "Secure and scalable architecture"
+      "Conversion-optimised layout and UX",
+      "Built-in SEO technical foundations",
+      "Secure, scalable, and maintainable code",
+      "Integrated analytics and tracking setup",
     ],
-    caseStudy: "Rebuilt a sluggish corporate website, dropping load times from 6s to 1.2s and boosting conversion rates by 85%."
+    process: [
+      { step: "01", title: "Discovery & Wireframing", desc: "Understand your goals, audience, and brand. Build wireframes for the core pages before writing a line of code." },
+      { step: "02", title: "Design", desc: "High-fidelity designs built in Figma, incorporating your brand, conversion best practices, and mobile-first principles." },
+      { step: "03", title: "Development", desc: "Clean, performant code (React, Next.js, or WordPress) with full responsiveness and cross-browser compatibility." },
+      { step: "04", title: "Launch & Handover", desc: "SEO setup, analytics configuration, speed optimisation, and full training on managing your new site." },
+    ],
+    faqs: [
+      { q: "What technologies do you build with?", a: "React, Next.js, TypeScript, Tailwind CSS for modern web apps. WordPress for content-heavy sites requiring easy self-management. Always chosen based on your specific needs." },
+      { q: "Do you do e-commerce sites?", a: "Yes — Shopify, WooCommerce, and custom e-commerce builds with payment gateway integration." },
+      { q: "What about ongoing maintenance?", a: "Monthly maintenance retainers are available covering updates, backups, security monitoring, and content edits." },
+    ],
+    includes: [
+      "Wireframes and high-fidelity design",
+      "Development of up to 10 pages",
+      "Mobile-first responsive design",
+      "On-page SEO setup",
+      "Google Analytics 4 and Tag Manager setup",
+      "Contact forms and lead capture integrations",
+      "Speed optimisation (Core Web Vitals)",
+      "30-day post-launch support",
+    ],
+    caseStudy: "Rebuilt a sluggish corporate website, dropping load times from 6s to 1.2s and boosting conversion rates by 85%.",
   },
   {
     id: 8,
@@ -116,13 +292,36 @@ export const SERVICES = [
     title: "Landing Pages & Funnels",
     excerpt: "High-converting single pages designed to capture leads effectively.",
     icon: LayoutTemplate,
+    description: "A great landing page is a precision instrument — every element designed with a single purpose: to convert the visitor. I build high-converting landing pages and complete sales funnels for product launches, lead generation, webinar registrations, free consultations, and more. Each page is meticulously crafted with persuasive copy, compelling design, and psychological conversion triggers — then A/B tested to continuously improve results.",
     benefits: [
-      "Hyper-focused on a single Call-to-Action",
-      "Eliminates distractions and navigation leaks",
+      "Laser-focused on a single Call-to-Action",
+      "Eliminates distractions that leak conversions",
       "Perfect for paid ad campaigns",
-      "Extensive A/B testing capabilities"
+      "Psychological conversion triggers built in",
+      "A/B testing for continuous improvement",
+      "Mobile-optimised for all devices",
     ],
-    caseStudy: "Designed a webinar registration funnel that achieved a 65% opt-in rate, outperforming the industry average of 30%."
+    process: [
+      { step: "01", title: "Offer & Audience Clarity", desc: "Define the specific offer, target audience, and single CTA the page must achieve." },
+      { step: "02", title: "Copy First", desc: "Write persuasive copy before designing — because words drive conversions, not pixels." },
+      { step: "03", title: "Design & Build", desc: "Design a visually compelling page that supports the copy and guides the visitor toward the CTA." },
+      { step: "04", title: "Test & Optimise", desc: "A/B test headlines, CTAs, and layouts. Iterate based on real conversion data." },
+    ],
+    faqs: [
+      { q: "How is a landing page different from a website?", a: "A landing page has no navigation — it keeps the visitor focused on one action only. This dramatically increases conversion rates compared to sending traffic to a general website." },
+      { q: "Do I need separate landing pages for different ads?", a: "Yes, and this is one of the highest-impact improvements most businesses can make. Message matching between ad and landing page typically lifts conversions by 30–50%." },
+      { q: "Can you build multi-step funnels?", a: "Absolutely. Opt-in page → Thank You/Upsell → Email sequence — full funnel architecture is available." },
+    ],
+    includes: [
+      "Persuasive copywriting for entire page",
+      "Professional design and development",
+      "Mobile-responsive layout",
+      "Integration with email marketing platform",
+      "Conversion tracking setup (GA4, Meta Pixel)",
+      "A/B testing setup for key elements",
+      "14-day optimisation period post-launch",
+    ],
+    caseStudy: "Designed a webinar registration funnel that achieved a 65% opt-in rate, outperforming the industry average of 30%.",
   },
   {
     id: 9,
@@ -130,13 +329,36 @@ export const SERVICES = [
     title: "Promotion & Lead Generation",
     excerpt: "Aggressive multi-channel campaigns to fill your sales pipeline.",
     icon: Megaphone,
+    description: "A business without a consistent flow of new leads is a business at risk. I design and execute aggressive, multi-channel lead generation campaigns that fill your sales pipeline with qualified prospects — not just raw numbers. Combining paid advertising, content marketing, cold outreach, and strategic partnerships, these campaigns are built to deliver predictable, scalable lead flow.",
     benefits: [
       "Consistent flow of qualified prospects",
-      "Omnichannel approach (Ads, Cold Outreach, PR)",
-      "Predictable revenue modeling",
-      "Data-driven targeting"
+      "Omnichannel approach (Ads, Cold Outreach, PR, Content)",
+      "Predictable revenue modelling",
+      "Data-driven audience targeting",
+      "CRM integration and lead tracking",
+      "Sales team enablement and lead handoff process",
     ],
-    caseStudy: "Orchestrated a cross-platform lead generation campaign that delivered 300+ sales-qualified leads for a consulting firm in 30 days."
+    process: [
+      { step: "01", title: "ICP Definition", desc: "Define your Ideal Customer Profile in granular detail — demographics, psychographics, pain points, and triggers." },
+      { step: "02", title: "Channel Strategy", desc: "Select the highest-leverage lead generation channels for your specific market and budget." },
+      { step: "03", title: "Campaign Execution", desc: "Launch coordinated campaigns across selected channels with compelling lead magnets and offers." },
+      { step: "04", title: "Qualify & Optimise", desc: "Implement lead scoring, qualify prospects, and continuously optimise for cost-per-qualified-lead." },
+    ],
+    faqs: [
+      { q: "What makes a lead 'qualified'?", a: "We define qualification criteria together at the start — budget, authority, need, and timeline. Only leads meeting your criteria are counted as successes." },
+      { q: "Do you handle B2B and B2C lead generation?", a: "Both. B2B campaigns typically leverage LinkedIn and cold email. B2C campaigns focus on paid social, SEO, and referral programmes." },
+      { q: "Can you integrate leads directly into our CRM?", a: "Yes. All lead generation campaigns are set up to pipe leads directly into HubSpot, Salesforce, Notion, or your CRM of choice." },
+    ],
+    includes: [
+      "Ideal Customer Profile (ICP) workshop",
+      "Multi-channel campaign strategy",
+      "Lead magnet creation (guide, tool, or offer)",
+      "Paid advertising campaign management",
+      "Cold email or LinkedIn outreach sequences",
+      "CRM integration and lead tracking",
+      "Weekly lead quality report",
+    ],
+    caseStudy: "Orchestrated a cross-platform lead generation campaign that delivered 300+ sales-qualified leads for a consulting firm in 30 days.",
   },
   {
     id: 10,
@@ -144,12 +366,35 @@ export const SERVICES = [
     title: "Graphic Designing",
     excerpt: "Striking visual identities, ad creatives, and marketing collateral.",
     icon: Palette,
+    description: "In a world of infinite content, visual identity is what makes you memorable. I create professional, on-brand graphic design work spanning brand identity systems, social media creatives, ad visuals, presentations, and marketing collateral. Every design is built to attract attention, communicate your value clearly, and drive action — combining aesthetic excellence with marketing psychology.",
     benefits: [
-      "Professional brand perception",
-      "Higher click-through rates on ads",
-      "Consistent visual identity",
-      "Memorable and shareable assets"
+      "Professional brand perception and consistency",
+      "Higher click-through rates on ads with better creatives",
+      "Consistent visual identity across all touchpoints",
+      "Memorable and shareable visual assets",
+      "Stand out in crowded social media feeds",
+      "Designs optimised for the platforms they'll appear on",
     ],
-    caseStudy: "Completely rebranded an agency's visual assets, resulting in a 40% increase in ad engagement across all social platforms."
-  }
+    process: [
+      { step: "01", title: "Brand Discovery", desc: "Understand your brand personality, target audience, competitors, and design preferences." },
+      { step: "02", title: "Concept Development", desc: "Create initial concepts and mood boards for your review and feedback." },
+      { step: "03", title: "Design & Refinement", desc: "Develop full designs with up to 2 rounds of revisions based on your feedback." },
+      { step: "04", title: "Delivery", desc: "Deliver all files in every format needed — print, web, and social — with a brand guide." },
+    ],
+    faqs: [
+      { q: "What file formats will I receive?", a: "All source files (AI, PSD, Figma) plus export-ready formats: PNG, JPG, SVG, and PDF for print." },
+      { q: "Can you match our existing brand guidelines?", a: "Absolutely. If you have existing brand guidelines, I will work strictly within them to maintain consistency." },
+      { q: "Do you design for print as well as digital?", a: "Yes — business cards, flyers, banners, brochures, and exhibition materials alongside all digital formats." },
+    ],
+    includes: [
+      "Brand identity design (logo, colours, typography)",
+      "Social media template set (10+ templates)",
+      "Ad creative designs (static and animated)",
+      "Pitch deck or presentation design",
+      "Business card and stationery design",
+      "Brand style guide document",
+      "All source files and export formats",
+    ],
+    caseStudy: "Completely rebranded an agency's visual assets, resulting in a 40% increase in ad engagement across all social platforms.",
+  },
 ];

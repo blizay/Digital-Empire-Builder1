@@ -12,7 +12,9 @@ import ServiceDetail from "@/pages/ServiceDetail";
 import Contact from "@/pages/Contact";
 import Book from "@/pages/Book";
 import Blog from "@/pages/Blog";
+import BlogPost from "@/pages/BlogPost";
 import Portfolio from "@/pages/Portfolio";
+import Admin from "@/pages/Admin";
 
 const queryClient = new QueryClient();
 
@@ -27,7 +29,9 @@ function Router() {
         <Route path="/contact" component={Contact} />
         <Route path="/book" component={Book} />
         <Route path="/blog" component={Blog} />
+        <Route path="/blog/:slug" component={BlogPost} />
         <Route path="/portfolio" component={Portfolio} />
+        <Route path="/admin" component={Admin} />
         <Route component={NotFound} />
       </Switch>
     </AppLayout>

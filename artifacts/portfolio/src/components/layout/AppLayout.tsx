@@ -15,9 +15,10 @@ import {
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
+  { label: "About Me", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -172,9 +173,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 <h4 className="font-bold text-lg mb-4">Quick Links</h4>
                 <ul className="space-y-3 text-white/60">
                   <li><Link href="/" className="hover:text-primary transition-colors">Home</Link></li>
-                  <li><Link href="/about" className="hover:text-primary transition-colors">About</Link></li>
+                  <li><Link href="/about" className="hover:text-primary transition-colors">About Me</Link></li>
                   <li><Link href="/services" className="hover:text-primary transition-colors">Services</Link></li>
                   <li><Link href="/portfolio" className="hover:text-primary transition-colors">Portfolio</Link></li>
+                  <li><Link href="/blog" className="hover:text-primary transition-colors">Blog</Link></li>
                   <li><Link href="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
                   <li><Link href="/book" className="hover:text-primary transition-colors">Book Consultation</Link></li>
                 </ul>
